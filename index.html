@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Blendz - Premium Booking</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- US BLENDZ THEME: DARK LUXURY --- */
+        :root {
+            --bg-dark: #0f0f0f;
+            --card-dark: #1a1a1a;
+            --gold: #d4af37; 
+            --gold-hover: #fcd34d;
+            --text-main: #ffffff;
+            --text-muted: #a3a3a3;
+            --wa-green: #25d366;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        /* --- HEADER --- */
+        header {
+            width: 100%;
+            background: rgba(15, 15, 15, 0.95);
+            border-bottom: 1px solid #333;
+            padding: 20px 40px;
+            position: sticky; top: 0; z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
+            box-sizing: border-box;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .brand h1 {
+            font-family: 'Oswald', sans-serif;
+            margin: 0; font-size: 1.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .brand span { color: white; }
+        .brand p { margin: 0; font-size: 0.8rem; color: var(--text-muted); letter-spacing: 1px; }
+
+        .header-actions { display: flex; gap: 10px; align-items: center; }
+
+        .btn-base {
+            padding: 8px 16px; border-radius: 4px; cursor: pointer;
+            font-family: 'Oswald', sans-serif; letter-spacing: 1px;
+            transition: 0.3s; text-transform: uppercase; font-size: 0.8rem;
+            text-decoration: none; display: inline-block;
+        }
+
+        .location-btn { background: #222; border: 1px solid #444; color: white; }
+        .location-btn:hover { background: #333; border-color: white; }
+
+        .admin-login-btn { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+        .admin-login-btn:hover { background: var(--gold); color: black; box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
+
+        /* --- CONTAINER --- */
+        .container { width: 90%; max-width: 1000px; margin: 40px auto; padding-bottom: 80px; }
+
+        .view-section { display: none; animation: fadeIn 0.5s; }
+        .view-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { 
+            font-family: 'Oswald', sans-serif; color: white; text-transform: uppercase; 
+            border-left: 4px solid var(--gold); padding-left: 15px; margin-bottom: 25px; margin-top: 40px;
+        }
+
+        /* --- SERVICES --- */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+        .service-card {
+            background: var(--card-dark); border: 1px solid #333; border-radius: 12px; padding: 20px;
+            cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between;
+            position: relative;
+        }
+        .service-card:hover { transform: translateY(-3px); border-color: #555; }
+        
+        /* Selected State for Multi-Select */
+        .service-card.selected { 
+            border: 2px solid var(--gold); 
+            background: #222; 
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.15); 
+        }
+        .service-card.selected::after {
+            content: '✔'; position: absolute; top: 10px; right: 10px;
+            background: var(--gold); color: black; width: 20px; height: 20px;
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            font-size: 0.7rem; font-weight: bold;
+        }
+        
+        .service-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+        .service-name { font-weight: 600; font-size: 1rem; display: block; margin-bottom: 5px; color: white; }
+        .service-desc { font-size: 0.75rem; color: #888; margin-bottom: 10px; line-height: 1.4; }
+        .service-price { color: var(--gold); font-family: 'Oswald', sans-serif; font-size: 1.2rem; margin-top: auto; }
+
+        /* --- DATE & SLOTS --- */
+        .date-container {
+            background: var(--card-dark); padding: 20px; border-radius: 12px; border: 1px solid #333;
+            display: flex; align-items: center; gap: 20px;
+        }
+        .date-container label { font-family: 'Oswald', sans-serif; color: var(--text-muted); text-transform: uppercase; }
+        .date-container input {
+            background: #0f0f0f; border: 1px solid #444; color: white; padding: 10px 15px;
+            border-radius: 6px; font-family: 'Poppins', sans-serif; color-scheme: dark; outline: none; flex-grow: 1;
+        }
+
+        .slots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 15px; }
+        .slot {
+            padding: 15px; text-align: center; border-radius: 8px; cursor: pointer; font-weight: 500; font-size: 0.9rem;
+            background: #262626; color: #888; border: 1px solid transparent; transition: 0.3s;
+        }
+        .slot.available { color: white; border: 1px solid #444; }
+        .slot.available:hover { border-color: var(--gold); color: var(--gold); background: #1a1a1a; }
+        .slot.booked { background: #3f1818; color: #884444; cursor: not-allowed; text-decoration: line-through; opacity: 0.6; }
+
+        /* --- INFO FOOTER --- */
+        .info-footer {
+            margin-top: 60px;
+            border-top: 1px solid #333;
+            padding-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap; 
+            gap: 40px;
+        }
+
+        .info-col h3 {
+            font-family: 'Oswald', sans-serif; color: var(--gold); 
+            text-transform: uppercase; margin-bottom: 20px; font-size: 1.2rem;
+        }
+
+        /* Left Column (Hours) */
+        .info-col:first-child { flex: 1; min-width: 300px; max-width: 400px; }
+
+        /* Right Column (Socials) */
+        .info-col:last-child {
+            flex: 1; min-width: 250px;
+            display: flex; flex-direction: column; align-items: flex-end; text-align: right;    
+        }
+
+        .hours-list { list-style: none; padding: 0; margin: 0; color: #ccc; font-size: 0.9rem; }
+        .hours-list li { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #222; padding-bottom: 5px; }
+        .hours-list span { font-weight: 600; color: white; }
+
+        .social-links { display: flex; gap: 15px; }
+        .social-btn {
+            width: 45px; height: 45px; border-radius: 50%; background: #222; border: 1px solid #333;
+            display: flex; justify-content: center; align-items: center; color: white; text-decoration: none;
+            font-size: 1.2rem; transition: 0.3s;
+        }
+        .social-btn:hover { background: var(--gold); color: black; border-color: var(--gold); }
+        .contact-email { display: block; margin-top: 15px; color: #888; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.5px;}
+        .contact-email:hover { color: var(--gold); }
+
+        /* --- FLOATING WHATSAPP BUTTON --- */
+        .floating-wa {
+            position: fixed; bottom: 30px; right: 30px;
+            background-color: var(--wa-green); color: white;
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 30px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000; transition: transform 0.3s; text-decoration: none;
+        }
+        .floating-wa:hover { transform: scale(1.1); }
+
+        /* --- ADMIN PANEL --- */
+        .admin-panel { background: var(--card-dark); padding: 30px; border-radius: 15px; border: 1px solid #333; }
+        .admin-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .logout-btn { background: #333; color: white; border: none; padding: 5px 15px; cursor: pointer; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 15px; color: var(--gold); font-family: 'Oswald', sans-serif; border-bottom: 1px solid #444; }
+        td { padding: 15px; border-bottom: 1px solid #333; color: #ddd; }
+        .action-btn { background: var(--gold); color: black; border: none; padding: 6px 12px; cursor: pointer; font-weight: bold; border-radius: 4px; }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 2000;
+            justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: #1a1a1a; padding: 40px; border-radius: 15px; width: 90%; max-width: 400px;
+            border: 1px solid var(--gold); box-shadow: 0 0 50px rgba(0,0,0,0.8); text-align: left;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--text-muted); font-size: 0.85rem; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 12px; background: #0f0f0f; border: 1px solid #333;
+            border-radius: 6px; font-family: 'Poppins', sans-serif; color: white; box-sizing: border-box;
+        }
+        .form-group input:disabled { background: #151515; border-color: transparent; color: var(--gold); }
+
+        .btn-confirm {
+            width: 100%; padding: 15px; background: var(--gold); border: none; font-weight: bold;
+            font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 1rem; cursor: pointer; margin-bottom: 10px;
+        }
+        .btn-cancel { width: 100%; background: transparent; color: #666; border: none; cursor: pointer; text-decoration: underline; }
+        
+        /* Receipt */
+        .receipt-details { background: #0f0f0f; padding: 20px; margin: 20px 0; border: 1px dashed #444; border-radius: 8px; }
+        .detail-row { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .detail-row span { color: #888; } .detail-row strong { color: white; }
+        .slot-big { display: block; text-align: center; font-size: 2.5rem; color: var(--gold); font-family: 'Oswald', sans-serif; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <h1>US <span>Blendz</span></h1>
+            <p>Plaza 18, Mini Comm, Phase 7, Rawalpindi</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn-base location-btn" onclick="openMap()">📍 Live Location</button>
+            <button class="btn-base admin-login-btn" onclick="openLoginModal()">Staff Portal</button>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div id="client-view" class="view-section active">
+            <h2>1. Choose Services (Select Multiple)</h2>
+            <div class="services-grid" id="service-list"></div>
+
+            <h2>2. Select Date</h2>
+            <div class="date-container">
+                <label>Date:</label>
+                <input type="date" id="booking-date" onchange="loadSlotsForDate()">
+            </div>
+
+            <h2>3. Pick a Slot</h2>
+            <div id="slots-container" class="slots-grid"></div>
+
+            <div class="info-footer">
+                <div class="info-col">
+                    <h3>Working Hours</h3>
+                    <ul class="hours-list">
+                        <li><span>Mon - Thu</span> 11:00 AM - 09:00 PM</li>
+                        <li><span>Friday</span> 03:00 PM - 09:00 PM</li>
+                        <li><span>Sat - Sun</span> 10:00 AM - 05:00 PM</li>
+                    </ul>
+                </div>
+
+                <div class="info-col">
+                    <h3>Stay Connected</h3>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/usblendz/" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@usblendz" target="_blank" class="social-btn"><i class="fab fa-tiktok"></i></a>
+                        <a href="mailto:contact@usblendz.com" class="social-btn"><i class="far fa-envelope"></i></a>
+                    </div>
+                    <a href="mailto:contact@usblendz.com" class="contact-email">contact@usblendz.com</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="clinic-view" class="view-section">
+            <div class="admin-panel">
+                <div class="admin-header">
+                    <h2 style="border:none; margin:0; color:var(--gold);">Staff Dashboard</h2>
+                    <button class="logout-btn" onclick="logoutAdmin()">Log Out</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date/Time</th>
+                            <th>Service(s)</th>
+                            <th>Client</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointments-table"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/923350055593" class="floating-wa" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width:300px; text-align:center;">
+            <h3 style="color:white; margin-top:0;">STAFF ACCESS</h3>
+            <input type="password" id="admin-pass" placeholder="Password">
+            <button class="btn-confirm" onclick="checkLogin()">Enter</button>
+            <button class="btn-cancel" onclick="closeLoginModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="booking-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div id="modal-form">
+                <h2 style="margin-top:0; border:none; padding:0;">Secure Slot</h2>
+                
+                <div class="form-group">
+                    <label>Selected Services & Total</label>
+                    <textarea id="display-service" rows="3" disabled style="resize:none; color:var(--gold);"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Date & Time</label>
+                    <input type="text" id="display-datetime" disabled>
+                </div>
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="p-name" placeholder="Name">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" id="p-phone" placeholder="Phone Number">
+                </div>
+                <input type="hidden" name="_captcha" value="false">
+                
+                <button class="btn-confirm" id="confirm-btn" onclick="submitBooking()">Confirm Booking</button>
+                <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+            </div>
+
+            <div id="modal-success" style="display:none; text-align:center;">
+                <h2 style="margin:0; border:none; color: var(--gold);">BOOKED</h2>
+                <p style="color:#888;">We have sent an email notification.</p>
+                <div class="receipt-details">
+                    <div class="detail-row"><span>Services:</span> <strong id="receipt-service" style="text-align:right; max-width:60%;"></strong></div>
+                    <div class="detail-row"><span>Date:</span> <strong id="receipt-date"></strong></div>
+                    <div class="detail-row"><span>Time:</span> <strong id="receipt-time"></strong></div>
+                    <div class="detail-row"><span>Total:</span> <strong id="receipt-total" style="color:var(--gold)"></strong></div>
+                    <div class="detail-row"><span>Name:</span> <strong id="receipt-name"></strong></div>
+                </div>
+                <span class="slot-big" id="receipt-slot">#001</span>
+                <p style="font-size:0.8rem; color:#666; margin-top:20px;">Screenshot this screen.</p>
+                <button class="btn-confirm" onclick="closeModal()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const services = [
+            { id: 'haircut', name: 'Haircut', price: 'Rs 1,000', icon: '✂️', desc: 'Standard Fade or Scissor Cut' },
+            { id: 'premium-cut', name: 'Premium Haircut', price: 'Rs 2,000', icon: '🌟', desc: 'Layers, Mullet, Wolf Cut, etc.' },
+            { id: 'beard', name: 'Beard Trimming', price: 'Rs 600', icon: '🧔', desc: 'Line-up and Shaping' },
+            { id: 'facial', name: 'Facial / Cleansing', price: 'Rs 1,500', icon: '✨', desc: 'Deep clean & scrub' },
+            { id: 'perms', name: 'Perms / Texture', price: 'Rs 10,000', icon: '🌀', desc: 'Permanent Curls or Waves' },
+            { id: 'premium', name: 'UsBlendz Premium', price: 'Rs 3,500', icon: '👑', desc: 'Haircut + Beard + Facial + Styling' },
+            { id: 'kids', name: 'Kids Cut', price: 'Rs 800', icon: '👶', desc: 'Under 12 years old' }
+        ];
+
+        const timeSlots = ["10:00 AM", "11:00 AM", "12:00 PM", "01:00 PM", "03:00 PM", "04:00 PM", "05:00 PM", "06:00 PM", "07:00 PM", "08:00 PM"];
+        const ADMIN_PASSWORD = "admin";
+        
+        // --- EMAIL TARGET (Your email) ---
+        const EMAIL_TARGET = "chaudharyruman01@gmail.com"; 
+
+        // State
+        let selectedServices = []; 
+        let selectedDate = null;
+        let selectedTime = null;
+
+        window.onload = function() {
+            const serviceContainer = document.getElementById('service-list');
+            services.forEach(s => {
+                const card = document.createElement('div');
+                card.className = 'service-card';
+                card.onclick = () => toggleService(s, card); 
+                card.innerHTML = `
+                    <div>
+                        <span class="service-icon">${s.icon}</span>
+                        <span class="service-name">${s.name}</span>
+                        <span class="service-desc">${s.desc}</span>
+                    </div>
+                    <span class="service-price">${s.price}</span>
+                `;
+                serviceContainer.appendChild(card);
+            });
+
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('booking-date').value = today;
+            loadSlotsForDate();
+        };
+
+        function openMap() {
+            window.open("https://maps.app.goo.gl/cAwW5sV4RuTqvpXB8", '_blank');
+        }
+
+        // --- Toggle Service Logic ---
+        function toggleService(service, cardElement) {
+            const index = selectedServices.findIndex(item => item.id === service.id);
+            
+            if (index > -1) {
+                // Already selected -> Remove it
+                selectedServices.splice(index, 1);
+                cardElement.classList.remove('selected');
+            } else {
+                // Not selected -> Add it
+                selectedServices.push(service);
+                cardElement.classList.add('selected');
+            }
+        }
+
+        function loadSlotsForDate() {
+            selectedDate = document.getElementById('booking-date').value;
+            const container = document.getElementById('slots-container');
+            container.innerHTML = '';
+            const allBookings = JSON.parse(localStorage.getItem('usblendz_db') || '{}');
+            const dayBookings = allBookings[selectedDate] || {};
+
+            timeSlots.forEach(time => {
+                const div = document.createElement('div');
+                const isBooked = dayBookings[time] !== undefined;
+                div.className = `slot ${isBooked ? 'booked' : 'available'}`;
+                div.textContent = time;
+                
+                if (!isBooked) {
+                    div.onclick = () => {
+                        if(selectedServices.length === 0) { 
+                            alert("Please select at least one service first."); 
+                            return; 
+                        }
+                        openBookingModal(time);
+                    };
+                }
+                container.appendChild(div);
+            });
+        }
+
+        function openBookingModal(time) {
+            selectedTime = time;
+            document.getElementById('booking-modal').style.display = 'flex';
+            document.getElementById('modal-form').style.display = 'block';
+            document.getElementById('modal-success').style.display = 'none';
+            
+            // 1. Calculate Total Price
+            let total = 0;
+            const names = selectedServices.map(s => {
+                const cleanPrice = parseInt(s.price.replace(/[^0-9]/g, ''));
+                total += cleanPrice;
+                return s.name;
+            }).join(" + ");
+
+            const displayString = `${names}\nTotal: Rs ${total.toLocaleString()}`;
+
+            // 2. Populate Modal
+            document.getElementById('display-service').value = displayString;
+            document.getElementById('display-datetime').value = `${selectedDate} @ ${time}`;
+            document.getElementById('p-name').value = '';
+            document.getElementById('p-phone').value = '';
+            document.getElementById('confirm-btn').innerText = "Confirm Booking";
+            document.getElementById('confirm-btn').disabled = false;
+        }
+
+        function submitBooking() {
+            const name = document.getElementById('p-name').value;
+            const phone = document.getElementById('p-phone').value;
+            if(!name || !phone) return alert("Fill all fields");
+
+            const btn = document.getElementById('confirm-btn');
+            btn.innerText = "Processing...";
+            btn.disabled = true;
+
+            const slotNum = 'USB-' + Math.floor(100 + Math.random() * 900);
+            
+            // Prepare Data strings
+            let total = 0;
+            const serviceNames = selectedServices.map(s => {
+                total += parseInt(s.price.replace(/[^0-9]/g, ''));
+                return s.name;
+            }).join(" + ");
+            const totalStr = "Rs " + total.toLocaleString();
+
+            // 1. Save to Local Storage
+            const db = JSON.parse(localStorage.getItem('usblendz_db') || '{}');
+            if(!db[selectedDate]) db[selectedDate] = {};
+            
+            db[selectedDate][selectedTime] = {
+                service: serviceNames,
+                totalPrice: totalStr,
+                name: name,
+                phone: phone,
+                slotNumber: slotNum
+            };
+            localStorage.setItem('usblendz_db', JSON.stringify(db));
+
+            // 2. Send Email
+            const emailData = {
+                _subject: `New Booking: ${name} (${selectedTime})`,
+                _template: "table",
+                Client_Name: name,
+                Phone_Number: phone,
+                Date: selectedDate,
+                Time: selectedTime,
+                Services: serviceNames,
+                Total_Price: totalStr,
+                Slot_ID: slotNum
+            };
+
+            fetch(`https://formsubmit.co/ajax/${EMAIL_TARGET}`, {
+                method: "POST",
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(emailData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                showReceipt(name, slotNum, serviceNames, totalStr);
+            })
+            .catch(error => {
+                console.log("Email failed, but saved locally");
+                showReceipt(name, slotNum, serviceNames, totalStr);
+            });
+        }
+
+        function showReceipt(name, slotNum, serviceNames, totalStr) {
+            document.getElementById('modal-form').style.display = 'none';
+            document.getElementById('modal-success').style.display = 'block';
+            document.getElementById('receipt-service').textContent = serviceNames;
+            document.getElementById('receipt-date').textContent = selectedDate;
+            document.getElementById('receipt-time').textContent = selectedTime;
+            document.getElementById('receipt-total').textContent = totalStr;
+            document.getElementById('receipt-name').textContent = name;
+            document.getElementById('receipt-slot').textContent = slotNum;
+            
+            // Clear selections
+            selectedServices = [];
+            document.querySelectorAll('.service-card').forEach(el => el.classList.remove('selected'));
+            loadSlotsForDate(); 
+        }
+
+        function openLoginModal() { document.getElementById('login-modal').style.display = 'flex'; }
+        function closeLoginModal() { document.getElementById('login-modal').style.display = 'none'; }
+        function closeModal() { document.getElementById('booking-modal').style.display = 'none'; }
+
+        function checkLogin() {
+            if(document.getElementById('admin-pass').value === ADMIN_PASSWORD) {
+                closeLoginModal();
+                document.getElementById('client-view').classList.remove('active');
+                document.getElementById('clinic-view').classList.add('active');
+                renderAdmin();
+            } else { alert("Wrong password"); }
+        }
+
+        function logoutAdmin() {
+            document.getElementById('clinic-view').classList.remove('active');
+            document.getElementById('client-view').classList.add('active');
+        }
+
+        function renderAdmin() {
+            const tbody = document.getElementById('appointments-table');
+            tbody.innerHTML = '';
+            const db = JSON.parse(localStorage.getItem('usblendz_db') || '{}');
+            let list = [];
+            Object.keys(db).forEach(date => {
+                Object.keys(db[date]).forEach(time => {
+                    list.push({ date, time, ...db[date][time] });
+                });
+            });
+            list.sort((a,b) => new Date(a.date+' '+a.time) - new Date(b.date+' '+b.time));
+            if(list.length === 0) tbody.innerHTML = '<tr><td colspan="4">No bookings found.</td></tr>';
+            list.forEach(item => {
+                const priceDisplay = item.totalPrice ? `<br><small style="color:#aaa">${item.totalPrice}</small>` : '';
+                tbody.innerHTML += `
+                    <tr>
+                        <td><small style="color:#888">${item.date}</small><br><strong style="color:white">${item.time}</strong></td>
+                        <td style="color:var(--gold); max-width:200px;">${item.service}${priceDisplay}</td>
+                        <td>${item.name}<br><small>${item.phone}</small></td>
+                        <td><button class="action-btn" onclick="completeBooking('${item.date}','${item.time}')">DONE</button></td>
+                    </tr>`;
+            });
+        }
+
+        function completeBooking(date, time) {
+            if(confirm("Mark as done and clear slot?")) {
+                const db = JSON.parse(localStorage.getItem('usblendz_db') || '{}');
+                delete db[date][time];
+                if(Object.keys(db[date]).length === 0) delete db[date];
+                localStorage.setItem('usblendz_db', JSON.stringify(db));
+                renderAdmin();
+            }
+        }
+
+        window.onclick = e => { if(e.target.className === 'modal-overlay') e.target.style.display = 'none'; }
+    </script>
+</body>
+</html>
